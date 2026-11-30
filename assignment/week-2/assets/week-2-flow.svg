@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="454" viewBox="0 0 760 454" role="img" aria-labelledby="title desc">
+  <title id="title">Week 2 premium comparison and Ask flow</title>
+  <desc id="desc">The comparison uses structured inputs to filter official BAG data and rank offers. Ask searches Swiss guidance, checks the retrieved evidence and citations, and returns a cited answer or a helpful fallback.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#526a7f"/>
+    </marker>
+  </defs>
+  <rect width="760" height="454" rx="16" fill="#f6f8fb"/>
+  <g font-family="Arial, sans-serif">
+    <text x="30" y="42" fill="#122337" font-size="28" font-weight="700">Week 2 implementation flow</text>
+    <text x="30" y="70" fill="#42566b" font-size="16">One website with separate paths for prices and explanations</text>
+    <g font-size="19" font-weight="700">
+      <text x="30" y="108" fill="#174780">Compare premiums</text>
+      <text x="390" y="108" fill="#14635d">Ask a question</text>
+    </g>
+    <g stroke="#c4d5e8" fill="#edf4fc">
+      <rect x="30" y="124" width="340" height="64" rx="9"/>
+      <rect x="30" y="211" width="340" height="64" rx="9"/>
+      <rect x="30" y="298" width="340" height="64" rx="9"/>
+    </g>
+    <g stroke="#bedbd6" fill="#eaf6f3">
+      <rect x="390" y="124" width="340" height="64" rx="9"/>
+      <rect x="390" y="211" width="340" height="64" rx="9"/>
+      <rect x="390" y="298" width="340" height="64" rx="9"/>
+      <rect x="390" y="395" width="160" height="38" rx="8"/>
+      <rect x="570" y="395" width="160" height="38" rx="8"/>
+    </g>
+    <g fill="none" stroke="#526a7f" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M200 189v18"/>
+      <path d="M200 276v18"/>
+      <path d="M560 189v18"/>
+      <path d="M560 276v18"/>
+      <path d="M560 363v16h-90v12"/>
+      <path d="M560 363v16h90v12"/>
+    </g>
+    <g fill="#122337" font-size="17" font-weight="700">
+      <text x="46" y="151">Enter comparison details</text>
+      <text x="46" y="238">Filter the official BAG catalogue</text>
+      <text x="46" y="325">Rank matching offers</text>
+      <text x="406" y="151">Type a question</text>
+      <text x="406" y="238">Retrieve and rerank passages</text>
+      <text x="406" y="325">Check the answer and citations</text>
+      <text x="470" y="419" text-anchor="middle">Cited answer</text>
+      <text x="650" y="419" text-anchor="middle">Helpful fallback</text>
+    </g>
+    <g fill="#42566b" font-size="14">
+      <text x="46" y="172">Location, birth year, cover, deductible and model</text>
+      <text x="46" y="259">Read-only snapshot of published 2027 prices</text>
+      <text x="46" y="346">Show prices for the selected comparison</text>
+      <text x="406" y="172">Ask in your own words or try an example</text>
+      <text x="406" y="259">Search 11 BAG and Priminfo summaries</text>
+      <text x="406" y="346">Use the retrieved evidence to support the answer</text>
+    </g>
+  </g>
+</svg>

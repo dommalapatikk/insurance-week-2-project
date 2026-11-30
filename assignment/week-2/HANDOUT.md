@@ -1,4 +1,4 @@
-# Week 2 Project Handout
+# Week 2 Assignment Handout
 
 [Open the live evaluator site](https://insurance-week-2-project.vercel.app/) · [View the GitHub repository](https://github.com/dommalapatikk/insurance-week-2-project)
 
@@ -27,15 +27,9 @@ I chose this for Week 2 because the questions people ask while comparing plans c
 
 ## Implementation
 
-```mermaid
-flowchart LR
-    UI["Comparison website"]
-    UI -->|Comparison details| Catalogue["Filter official BAG prices"]
-    Catalogue --> Prices["Ranked 2027 premiums"]
-    UI -->|Ask question| Retrieval["Retrieve BAG and Priminfo passages"]
-    Retrieval --> Check["Check the answer and citations"]
-    Check --> Result["Cited answer or helpful fallback"]
-```
+![Week 2 flowchart showing ranked official premiums on the comparison path and a cited answer or fallback on the Ask path](assets/week-2-flow.png)
+
+[Open the flowchart image](assets/week-2-flow.png)
 
 **Comparison.** The Next.js frontend sends the comparison inputs to FastAPI. The backend uses a read-only SQLite copy of the official [BAG 2027 premium catalogue](https://opendata.swiss/de/dataset/health-insurance-premiums). It filters the published rows and ranks matching plans using the existing comparison rules. [Source provenance](../../data/SOURCES.md) · [Comparison code](../../backend/src/compare_insurance_api/application/use_cases.py)
 
