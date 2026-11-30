@@ -10,6 +10,21 @@ My RAG app helps Swiss residents answer questions about basic health insurance u
 
 I reused my Compare Insurance site so people can see official prices and ask what their options mean in the same place. The comparison takes structured inputs such as location, birth year, accident cover, deductible, and insurance model. Ask handles questions in everyday language and links to official guidance.
 
+## Why this project makes sense
+
+A Swiss resident looking at a renewal notice has two questions. What would another plan cost under the same conditions, and what would change if they chose a different deductible or insurance model? The comparison answers the price question. Ask explains the choices beside the results, so the person can check the relevant guidance before deciding.
+
+I chose this for Week 2 because the questions people ask while comparing plans can be grounded in a small set of official sources. Each answer can link to its evidence, while published premium values and rankings come from the existing comparison rules. This also gives reviewers a concrete way to test both retrieval and how the app handles questions outside its coverage. [Original project brief](PRD.md#2-problem-and-opportunity)
+
+## Use cases
+
+| Situation | What the resident can do |
+| --- | --- |
+| Check a renewal offer | Pick **Compare with my current premium** and enter the renewal amount to compare published options for the same deductible and model. |
+| Understand a cheaper option | Use **Find lower premiums**, then ask **“What is a deductible?”** or **“What is a telemedicine model?”** to understand the trade-offs before changing a filter. |
+| Understand accident cover | Ask **“Can I exclude accident cover?”** for an explanation and a source to check before deciding which comparison setting to use. |
+| Prepare to switch insurers | Ask **“How do I switch basic insurers?”** for cited guidance on the process and verify the applicable deadline at the source. |
+
 ## Implementation
 
 ```mermaid
