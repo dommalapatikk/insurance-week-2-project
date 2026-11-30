@@ -1,6 +1,6 @@
 # Week 2 Project
 
-[Open the evaluator site](https://insurance-week-2-project.vercel.app/)
+[Open the evaluator site](https://insurance-week-2-project.vercel.app/) · [Read the Week 2 handout](assignment/week-2/HANDOUT.md)
 
 Compare official 2027 Swiss basic-insurance premiums, then use **Ask** for cited explanations of deductibles, models, accident cover, and switching. The comparison ranks published prices with the original deterministic comparison logic.
 
