@@ -16,9 +16,21 @@ A resident can compare a renewal premium with published offers and ask what a di
 
 **Compare premiums.** The site reuses the existing comparison to filter and rank official 2027 premiums for the resident’s details. [Premium data](../../data/SOURCES.md)
 
-**Ask a question.** I turned **11 English summaries of BAG and Priminfo guidance into 11 searchable chunks**, one per summary. They cover basic benefits, deductibles, insurance models, accident cover, switching and supplementary insurance. Ask searches the chunks by keyword, reranks the matches and uses up to five passages to answer with citations. When the evidence is insufficient, it offers two related questions. [Guidance summaries](../../backend/src/insurance_evidence/adapters/source_corpus.py)
+### How Ask uses RAG
 
-The public demo searches the corpus locally. The optional Pinecone setup indexes those same chunks as vectors alongside their text and source links. [Indexing code](scripts/index_pinecone_corpus.py)
+I used **11 short English summaries from five official BAG and Priminfo pages**. The chunker groups text by paragraph with a target of 700 characters. Each summary stays in one piece, so the corpus has **11 chunks**, each with a title and an official source link. [Read the exact summaries](../../backend/src/insurance_evidence/adapters/source_corpus.py)
+
+| Source page | What was chunked | Chunks |
+| --- | --- | ---: |
+| Priminfo basic insurance | What basic insurance covers. How the annual deductible works. | 2 |
+| Priminfo saving on basic insurance | The deductible and premium trade-off. When accident cover can be excluded. | 2 |
+| BAG restricted-choice models | Overview of restricted-choice plans. Family doctor or practice (PRAXIS). Telephone or digital first contact (TEL_DIG). Pharmacy or flexible first contact (PHARM and FLEX). | 4 |
+| Priminfo switching insurers | The change deadline. The steps for changing basic insurers. | 2 |
+| Priminfo supplementary insurance | How supplementary cover differs from basic insurance. | 1 |
+
+When someone asks a question, the server searches the chunks with BM25 keyword search, reranks the matches and passes up to five chunks to the answer step. Ask uses retrieved text or a prepared explanation tied to a retrieved source and checks that the citations came from those chunks. If the evidence is insufficient, it offers two related questions. [Retrieval and answer setup](../../backend/src/insurance_evidence/api.py)
+
+The optional Pinecone setup indexes the same chunks as vectors alongside their text and source links. [Indexing code](scripts/index_pinecone_corpus.py)
 
 ## Evaluation
 
